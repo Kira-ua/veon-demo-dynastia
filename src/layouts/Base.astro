@@ -4,6 +4,40 @@ import "../styles/global.css";
 
 interface Props { lang: string; title: string; description: string; canonical?: string; rec?: string; }
 const { lang, title, description, canonical, rec } = Astro.props;
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const fontCss = `@font-face {
+  font-family: "Piazzolla";
+  src: url("${B}fonts/piazzolla-cyrillic.woff2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Piazzolla";
+  src: url("${B}fonts/piazzolla-latin.woff2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Onest";
+  src: url("${B}fonts/onest-cyrillic.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest";
+  src: url("${B}fonts/onest-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+`;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -19,8 +53,9 @@ const { lang, title, description, canonical, rec } = Astro.props;
     <meta property="og:locale" content="uk_UA" />
     <meta name="theme-color" content="#FFFFFF" />
     <meta name="robots" content="noindex" />
-    <link rel="icon" type="image/png" href="/images/logo.png" />
-    <link rel="preload" href="/fonts/piazzolla-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href={`${B}images/logo.png`} />
+    <link rel="preload" href={`${B}fonts/piazzolla-cyrillic.woff2`} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontCss}></style>
     <slot name="head" />
     <style is:global>html { overflow-x: clip; } body { overflow-x: clip; }</style>
   </head>

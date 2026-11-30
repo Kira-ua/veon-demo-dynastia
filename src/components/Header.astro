@@ -9,7 +9,7 @@ import { nav, mainPhone, clinic } from "../data/clinic";
 <header class="site-header" data-header data-rec="U-R001,U-R003">
   <div class="container site-header__bar">
     <a class="brand" href="#top" aria-label="Стоматологія Династія — на початок сторінки">
-      <img src="/images/logo.png" width="100" height="100" alt="" class="brand__mark" />
+      <img src={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}images/logo.png`} width="100" height="100" alt="" class="brand__mark" />
       <span class="brand__name" aria-hidden="true"><span class="brand__small">Стоматологія</span> Династія</span>
     </a>
 

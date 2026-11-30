@@ -9,7 +9,8 @@ interface Props {
   eager?: boolean;
   class?: string;
 }
-const { base, widths, ratio, sizes, alt, eager = false, class: cls } = Astro.props;
+const { base: raw, widths, ratio, sizes, alt, eager = false, class: cls } = Astro.props;
+const base = raw.startsWith("/") ? import.meta.env.BASE_URL.replace(/\/?$/, "/") + raw.slice(1) : raw;
 const set = (ext: string) => widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(", ");
 const w = widths[widths.length - 1];
 const h = Math.round(w * ratio);
