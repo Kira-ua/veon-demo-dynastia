@@ -1,0 +1,48 @@
+---
+// About on the enamel surface: third generation (B-F003), values (B-F004), diagnostics (B-F015). No counters.
+---
+<section id="about" class="about section">
+  <div class="container about__grid">
+    <div class="about__main">
+      <h2 class="h2" data-reveal="head">Стоматологи в третьому поколінні</h2>
+      <p class="lead">Клініку заснували люди, які у третьому поколінні займаються стоматологією. «Династія» — це сімейна справа, яка передавалась із покоління в покоління.</p>
+      <ul class="values">
+        <li class="value">
+          <p class="value__head">Чітка вартість лікування без прихованих платежів.</p>
+        </li>
+        <li class="value">
+          <p class="value__head">Якість, відповідальність, комфорт і прозора інформація.</p>
+        </li>
+      </ul>
+    </div>
+    <aside class="about__diag" aria-labelledby="diag-title">
+      <h3 class="h3" id="diag-title">Діагностика</h3>
+      <p class="muted">Рентген та мікроскоп дозволяють бачити більше, лікувати точніше.</p>
+      <ul class="diag">
+        <li>Ортопантомограма</li>
+        <li>Радіовізіограф</li>
+        <li>Стоматологічний мікроскоп</li>
+        <li>Професійна гігієна — двічі на рік</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .about { background: var(--color-surface); }
+  .about__grid { display: grid; gap: var(--s8); }
+  .about__main { display: grid; gap: var(--s3); align-content: start; }
+  .about__main .lead { max-width: 46ch; }
+  .values { display: grid; gap: var(--s3); margin-top: var(--s3); }
+  .value { border-top: 3px solid var(--color-accent); padding-top: var(--s2); max-width: 30ch; }
+  .value__head { font: 500 var(--text-h3)/1.25 var(--font-display); }
+  .about__diag { display: grid; gap: var(--s2); align-content: start; }
+  .diag { display: grid; border-top: 1px solid var(--color-border); }
+  .diag li { padding-block: 12px; border-bottom: 1px solid var(--color-border); font-weight: 500; }
+  @media (min-width: 1024px) {
+    .about__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .about__main { grid-column: 1 / span 7; }
+    .about__diag { grid-column: 9 / span 4; padding-top: var(--s2); }
+    .values { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  }
+</style>

@@ -1,0 +1,68 @@
+---
+// Light footer on the enamel surface: logo → #top, anchors, contacts, hours, Facebook, privacy policy as a future page.
+import FutureLink from "./FutureLink.astro";
+import { clinic, nav, FUTURE } from "../data/clinic";
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="f-brand" href="#top" aria-label="Стоматологія Династія — на початок сторінки">
+        <img src="/images/logo.png" width="100" height="100" alt="" />
+        <span aria-hidden="true">Стоматологія Династія</span>
+      </a>
+      <p class="small muted">Сімейна стоматологія у Львові.</p>
+    </div>
+
+    <nav aria-label="Розділи сторінки (футер)">
+      <ul class="f-list">
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="f-col f-col--contacts">
+      <ul class="f-list">
+        {clinic.phones.map((p) => <li><a class="tnum" href={`tel:${p.tel}`}>{p.label}</a></li>)}
+        <li><a href={`mailto:${clinic.email}`}>{clinic.email}</a></li>
+      </ul>
+    </div>
+
+    <div class="f-col f-col--hours">
+      <ul class="f-hours small">
+        {clinic.hours.map((h) => <li><span>{h.days}</span><span class="tnum">{h.time}</span></li>)}
+      </ul>
+      <a class="f-addr" href={clinic.mapUrl} target="_blank" rel="noopener">{clinic.address}, {clinic.city}<span class="visually-hidden"> (карта, нове вікно)</span></a>
+      <a class="f-addr" data-rec="S-R006" href={clinic.facebook} target="_blank" rel="noopener">Facebook<span class="visually-hidden"> (нове вікно)</span></a>
+    </div>
+  </div>
+  <div class="container site-footer__bottom small muted">
+    <p>© 2026 {clinic.name}</p>
+    <FutureLink note={FUTURE}>Політика конфіденційності</FutureLink>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--color-surface); padding-block: var(--s8) var(--s4); }
+  .site-footer__grid { display: grid; gap: var(--s5); }
+  .f-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--color-text); font: 600 1.25rem/1.1 var(--font-display); min-height: 44px; border-radius: 4px; }
+  .f-brand img { width: 44px; height: 44px; }
+  .site-footer__brand { display: grid; gap: var(--s1); align-content: start; }
+  .f-list { display: grid; gap: 2px; }
+  .f-list a, .f-addr { white-space: nowrap; display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; color: var(--color-text); }
+  .f-list a:hover, .f-addr:hover { color: var(--color-accent); text-decoration: underline; text-underline-offset: 0.2em; }
+  .f-col { display: grid; gap: var(--s1); align-content: start; justify-items: start; }
+  .f-hours { display: grid; gap: 2px; margin-bottom: var(--s1); }
+  .f-hours li { display: flex; gap: 12px; }
+  .f-hours li span:first-child { min-width: 4.5em; color: var(--color-muted); }
+  .site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2); margin-top: var(--s6); padding-top: var(--s3); border-top: 1px solid var(--color-border); }
+  .site-footer__bottom :global(.future-link) { min-height: 44px; }
+  @media (min-width: 768px) {
+    .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  }
+  @media (min-width: 1024px) {
+    .site-footer__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .site-footer__brand { grid-column: 1 / span 4; }
+    .site-footer__grid > nav { grid-column: 5 / span 2; }
+    .f-col--contacts { grid-column: 7 / span 3; }
+    .f-col--hours { grid-column: 10 / span 3; }
+  }
+</style>

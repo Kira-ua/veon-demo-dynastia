@@ -1,0 +1,141 @@
+---
+// Sticky header: logo → #top, five anchors, phone as text, one call button (U-R001, U-R003).
+// Phone width: icon call button 44×44 and a burger (<details>, works without JS; closes on anchor click).
+import PhoneIcon from "./PhoneIcon.astro";
+import CallButton from "./CallButton.astro";
+import Hours from "./Hours.astro";
+import { nav, mainPhone, clinic } from "../data/clinic";
+---
+<header class="site-header" data-header data-rec="U-R001,U-R003">
+  <div class="container site-header__bar">
+    <a class="brand" href="#top" aria-label="Стоматологія Династія — на початок сторінки">
+      <img src="/images/logo.png" width="100" height="100" alt="" class="brand__mark" />
+      <span class="brand__name" aria-hidden="true"><span class="brand__small">Стоматологія</span> Династія</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} data-nav-link>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="site-header__call">
+      <a class="site-header__phone tnum" href={`tel:${mainPhone.tel}`}>{mainPhone.label}</a>
+      <CallButton class="site-header__btn" />
+      <a class="site-header__icon" href={`tel:${mainPhone.tel}`} aria-label={`Зателефонувати: ${mainPhone.label}`}>
+        <PhoneIcon />
+      </a>
+    </div>
+
+    <details class="menu" data-menu>
+      <summary class="menu__toggle" aria-label="Меню">
+        <span class="menu__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </summary>
+      <div class="menu__panel">
+        <ul class="menu__list">
+          {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+        </ul>
+        <div class="menu__contact">
+          <a class="menu__phone tnum" href={`tel:${mainPhone.tel}`}>{mainPhone.label}</a>
+          <Hours />
+          <p class="small muted">{clinic.address}, {clinic.city}</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: var(--color-bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur-mid) var(--ease-out);
+  }
+  .site-header.is-compact { border-bottom-color: var(--color-border); }
+  .site-header__bar {
+    display: flex; align-items: center; gap: var(--s3);
+    height: var(--header-h);
+  }
+  /* fixed header: its height changes without moving the page (no animated height) */
+  .site-header.is-compact .site-header__bar { height: var(--header-h-compact); }
+  :global(body) { padding-top: var(--header-h); }
+
+  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--color-text); min-height: 44px; border-radius: 4px; flex: none; }
+  .brand__mark { width: 48px; height: 48px; }
+  .brand__name { font: 600 1.375rem/1 var(--font-display); letter-spacing: -0.01em; display: flex; flex-direction: column; gap: 2px; }
+  .brand__small { font: 500 var(--text-small)/1 var(--font-body); color: var(--color-muted); letter-spacing: 0; }
+
+  .site-nav { margin-left: auto; display: none; }
+  .site-nav ul { display: flex; gap: var(--s4); }
+  .site-nav a {
+    position: relative; display: inline-flex; align-items: center; min-height: 44px;
+    text-decoration: none; font-weight: 500; color: var(--color-text); white-space: nowrap;
+  }
+  .site-nav a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--color-accent);
+    transform: scaleX(0); transform-origin: left; transition: transform var(--dur-mid) var(--ease-out);
+  }
+  .site-nav a:hover::after, .site-nav a[aria-current="true"]::after { transform: scaleX(1); }
+
+  .site-header__call { display: flex; align-items: center; gap: var(--s3); margin-left: auto; }
+  .site-nav + .site-header__call { margin-left: var(--s2); }
+  .site-header__phone { display: none; font-weight: 600; text-decoration: none; color: var(--color-text); white-space: nowrap; min-height: 44px; align-items: center; }
+  .site-header__phone:hover { color: var(--color-accent); }
+  :global(.site-header__btn) { display: none !important; }
+  /* while the hero's own call button is on screen, the header one steps back (JS only; without JS it stays) */
+  .site-header :global(.site-header__btn) { transition: opacity var(--dur-fast) var(--ease-out), visibility 0s linear 0s, background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .site-header.hero-cta-visible :global(.site-header__btn) { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast); }
+  .site-header__icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: var(--radius);
+    background: var(--color-accent); color: var(--color-on-accent);
+    transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .site-header__icon:hover { background: var(--color-accent-hover); }
+  .site-header__icon:active { transform: translateY(1px); }
+
+  /* burger */
+  .menu { position: static; }
+  .menu__toggle {
+    list-style: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: var(--radius); cursor: pointer; color: var(--color-text);
+  }
+  .menu__toggle::-webkit-details-marker { display: none; }
+  .menu__toggle:hover { background: var(--color-surface); }
+  .menu__bars { display: grid; gap: 4px; width: 22px; }
+  .menu__bars span { display: block; height: 2px; background: currentColor; border-radius: 1px; transition: transform var(--dur-mid) var(--ease-out), opacity var(--dur-fast) linear; }
+  .menu[open] .menu__bars span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .menu[open] .menu__bars span:nth-child(2) { opacity: 0; }
+  .menu[open] .menu__bars span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .menu:not([open]) .menu__panel { display: none; }
+  .menu__panel {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--color-bg); border-bottom: 1px solid var(--color-border);
+    padding: var(--s2) var(--space) var(--s4);
+    display: grid; gap: var(--s3);
+  }
+  .menu__list a { white-space: nowrap; display: flex; align-items: center; min-height: 48px; font: 500 1.375rem/1.2 var(--font-display); text-decoration: none; color: var(--color-text); border-bottom: 1px solid var(--color-border); }
+  .menu__list a:hover { color: var(--color-accent); }
+  .menu__contact { display: grid; gap: var(--s1); }
+  .menu__phone { white-space: nowrap; font-weight: 600; font-size: var(--text-lead); text-decoration: none; color: var(--color-text); min-height: 44px; display: inline-flex; align-items: center; }
+
+  @media (min-width: 768px) {
+    .site-header__phone { display: inline-flex; }
+    .site-header__icon { display: none; }
+    :global(.site-header__btn) { display: inline-flex !important; }
+  }
+  @media (min-width: 1180px) {
+    .site-nav { display: block; }
+    .menu { display: none; }
+  }
+  @media (max-width: 1279px) and (min-width: 1180px) {
+    .site-nav ul { gap: var(--s3); }
+    .site-header__phone { display: none; }
+  }
+  @media (max-width: 400px) {
+    .brand__name { font-size: 1.2rem; }
+    .brand__mark { width: 40px; height: 40px; }
+    .site-header__bar { gap: var(--s2); }
+  }
+</style>

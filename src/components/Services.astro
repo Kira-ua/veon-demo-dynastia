@@ -1,0 +1,125 @@
+---
+// Services: the lifeline turns into a vertical rail; five stops by the patient's situation, all 12 services (B-F005, U-R004).
+import FutureLink from "./FutureLink.astro";
+import CallButton from "./CallButton.astro";
+import Hours from "./Hours.astro";
+import { groups, FUTURE } from "../data/clinic";
+---
+<section id="services" class="services section" data-rec="U-R004">
+  <div class="container">
+    <div class="services__head">
+      <h2 class="h2" data-reveal="head">З чим до нас звертаються</h2>
+      <p class="lead muted">Дванадцять напрямів лікування, зібрані за тим, із чим людина приходить у клініку.</p>
+    </div>
+
+    <div class="rail" data-rail>
+      <span class="rail__marker" aria-hidden="true" data-rail-marker></span>
+      {groups.map((g, i) => (
+        <article class="stop" id={`s-${g.id}`} data-group={g.id} aria-labelledby={`t-${g.id}`}>
+          <div class="stop__side">
+            <span class="stop__dot" aria-hidden="true"></span>
+            <h3 class="stop__title" id={`t-${g.id}`} data-group-title>{g.title}</h3>
+            <p class="stop__line">{g.line}</p>
+            <p class="stop__dir small muted">Напрям: {g.direction}</p>
+          </div>
+          <ul class="stop__list" id={`p-${g.id}`} data-group-panel>
+            {g.services.map((s) => (
+              <li class="svc">
+                <p class="svc__name"><FutureLink note={FUTURE} class="svc__link">{s.name}</FutureLink></p>
+                <p class="svc__desc muted">{s.text}</p>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+      <div class="rail__end">
+        <span class="stop__dot rail__end-dot" aria-hidden="true"></span>
+        <p class="rail__end-text">Знайшли свою зупинку? Адміністратор узгодить час візиту і лікаря.</p>
+        <div class="rail__cta">
+          <CallButton />
+          <Hours />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services__head { display: grid; gap: var(--s2); max-width: 46rem; margin-bottom: var(--s8); }
+
+  .rail { position: relative; padding-left: 40px; }
+  .rail::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 3px; background: var(--color-accent); border-radius: 2px; }
+  .rail__marker {
+    position: absolute; left: 0; top: 0; width: 25px; height: 25px; border-radius: 50%;
+    background: var(--color-accent); box-shadow: 0 0 0 5px var(--color-bg);
+    transform: translateY(var(--marker-y, 0px)); transition: transform 300ms var(--ease-out); z-index: 2;
+    display: none;
+  }
+  :global(.js) .rail__marker { display: block; }
+
+  .stop { display: grid; gap: var(--s3); padding-block: var(--s5); border-top: 1px solid var(--color-border); position: relative; }
+  .stop:first-of-type { border-top: 0; padding-top: 0; }
+  .stop__dot { position: absolute; left: -40px; top: calc(var(--s5) + 6px); width: 25px; height: 25px; border-radius: 50%; background: var(--color-bg); border: 3px solid var(--color-accent); }
+  .stop:first-of-type .stop__dot { top: 6px; }
+  .stop__side { display: grid; gap: 12px; align-content: start; }
+  .stop__title { font-size: clamp(2rem, 1.6rem + 1.75vw, 3rem); line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; word-spacing: 0.12em; }
+  .stop__line { max-width: 34ch; }
+
+  .stop__list { display: grid; }
+  .svc { display: grid; gap: 4px; padding-block: 16px; border-bottom: 1px solid var(--color-border); }
+  .svc:first-child { padding-top: 0; }
+  .svc:last-child { border-bottom: 0; }
+  .svc__name { font: 500 var(--text-h3)/1.2 var(--font-display); }
+  .svc__name :global(.svc__link) { color: var(--color-text); text-decoration-color: var(--color-border-strong); }
+  .svc__name :global(.svc__link:hover) { color: var(--color-accent); }
+
+  /* the rail runs on through the call into the crimson #children block (the line of life continues) */
+  .services { padding-bottom: 0; }
+  .rail { padding-bottom: var(--section); }
+  .rail__end { position: relative; display: grid; gap: var(--s2); justify-items: start; padding-top: var(--s5); border-top: 1px solid var(--color-border); }
+  .rail__end > .rail__end-dot { top: calc(var(--s5) + 4px); }
+  .rail__end-text { font: 500 var(--text-h3)/1.25 var(--font-display); max-width: 30ch; }
+  .rail__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
+
+  /* Phone: one open stop at a time (enhanced by JS; without JS everything is open). */
+  :global(.group-toggle) {
+    all: unset; box-sizing: border-box; display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--s2);
+    cursor: pointer; min-height: 44px; border-radius: 4px;
+  }
+  :global(.group-toggle:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  :global(.group-toggle::after) {
+    content: ""; flex: none; width: 12px; height: 12px; margin-right: 8px;
+    border-right: 2px solid var(--color-accent); border-bottom: 2px solid var(--color-accent);
+    transform: rotate(45deg) translateY(-4px); transition: transform var(--dur-mid) var(--ease-out);
+  }
+  :global(.group-toggle[aria-expanded="true"]::after) { transform: rotate(-135deg) translateY(-2px); }
+  .stop.is-closed .stop__list, .stop.is-closed .stop__dir { display: none; }
+  /* Effect 2b: the opened stop's content arrives by opacity + translateY 8px, 200 ms */
+  .stop.is-opening .stop__list { animation: stop-open 200ms var(--ease-out) both; }
+  @keyframes stop-open { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 767px) {
+    .rail { padding-left: 32px; }
+    .rail::before { left: 8px; }
+    .stop__dot { left: -32px; width: 19px; height: 19px; top: calc(var(--s5) + 12px); }
+    .stop:first-of-type .stop__dot { top: 12px; }
+    .stop { padding-block: var(--s3); gap: var(--s2); }
+    .stop__title { font-size: 1.75rem; }
+    .svc { padding-block: 12px; }
+    .rail__end > .rail__end-dot { top: calc(var(--s5) + 6px); }
+    .rail__marker, :global(.js) .rail__marker { display: none; }
+  }
+  @media (min-width: 1024px) {
+    .stop { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-block: var(--s8); }
+    .stop__dot { top: calc(var(--s8) + 10px); }
+    .stop:first-of-type .stop__dot { top: 10px; }
+    .stop__side { grid-column: 1 / span 4; }
+    .stop__list { grid-column: 5 / span 8; }
+    .rail { padding-left: 56px; }
+    .stop__dot { left: -56px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rail__marker { transition: none; }
+    .stop.is-opening .stop__list { animation: none; }
+  }
+</style>

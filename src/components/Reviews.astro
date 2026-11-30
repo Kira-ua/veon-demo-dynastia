@@ -1,0 +1,26 @@
+---
+// Reviews: the clinic's review texts need the client's permission (U-R013, client_decision), so no quotes here.
+// The only public figure is Facebook's own line (smm/research/platforms/facebook.json, F-FB-007, 30.11.2026).
+import { clinic } from "../data/clinic";
+---
+<section id="reviews" class="reviews section">
+  <div class="container reviews__grid">
+    <h2 class="h2">Відгуки пацієнтів</h2>
+    <div class="reviews__fact">
+      <p class="lead">На сторінці клініки у Facebook — 6 відгуків, усі рекомендують клініку.</p>
+      <a class="text-link reviews__link" href={clinic.facebook} target="_blank" rel="noopener">Читати відгуки у Facebook<span class="visually-hidden"> (нове вікно)</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .reviews { border-bottom: 1px solid var(--color-border); }
+  .reviews__grid { display: grid; gap: var(--s4); }
+  .reviews__fact { display: grid; gap: var(--s2); justify-items: start; max-width: 34rem; }
+  .reviews__link { font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+  @media (min-width: 1024px) {
+    .reviews__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .reviews__grid > .h2 { grid-column: 1 / span 4; }
+    .reviews__fact { grid-column: 5 / span 6; }
+  }
+</style>

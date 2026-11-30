@@ -1,0 +1,48 @@
+---
+// The one crimson block (U-R014): first visit soon after the first tooth, the children's dentist, a call.
+import CallButton from "./CallButton.astro";
+import Hours from "./Hours.astro";
+import Picture from "./Picture.astro";
+---
+<section id="children" class="children on-accent" data-rec="U-R014">
+  <div class="container children__grid">
+    <div class="children__text">
+      <h2 class="children__title">Перший візит — невдовзі після першого зуба</h2>
+      <p class="lead">Дітей приймає дитячий стоматолог Олена Павлишин: дитячі пломби, гігієна, адаптація.</p>
+      <p>Клініка для всієї сім’ї: дитина може лікуватися там само, де й батьки.</p>
+      <div class="children__cta">
+        <CallButton />
+        <Hours class="children__hours" />
+      </div>
+    </div>
+    <figure class="children__photo">
+      <Picture
+        base="/images/doc-pavlyshyn"
+        widths={[360, 720]}
+        ratio={4 / 3}
+        sizes="(min-width: 1024px) 400px, (min-width: 768px) 40vw, 70vw"
+        alt="Олена Павлишин, дитячий стоматолог"
+      />
+      <figcaption class="small">Олена Павлишин, дитячий стоматолог</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .children { background: var(--color-accent); color: var(--color-accent-ink); padding-block: var(--section); }
+  .children__grid { display: grid; gap: var(--s6); align-items: center; }
+  .children__text { display: grid; gap: var(--s3); align-content: center; }
+  .children__title { font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem); line-height: 1.04; letter-spacing: -0.02em; word-spacing: 0.12em; max-width: 14ch; text-wrap: balance; }
+  .children__text p { max-width: 44ch; }
+  .children__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin-top: var(--s1); }
+  .children__photo { margin: 0; display: grid; gap: 12px; justify-self: start; width: min(100%, 400px); }
+  .children__photo :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); }
+  @media (min-width: 768px) {
+    .children__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .children__text { grid-column: 1 / span 7; }
+    .children__photo { grid-column: 8 / span 5; justify-self: end; }
+  }
+  @media (max-width: 767px) {
+    .children__photo { width: min(78%, 320px); }
+  }
+</style>

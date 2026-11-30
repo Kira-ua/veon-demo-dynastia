@@ -1,0 +1,136 @@
+---
+// First screen: typographic H1 (8 cols) + call block (4 cols), the crimson lifeline with five stops, team photo band.
+import CallButton from "./CallButton.astro";
+import Picture from "./Picture.astro";
+import { clinic, mainPhone, groups } from "../data/clinic";
+const H1 = "Сімейна стоматологія у Львові: від першого дитячого зуба до імплантів";
+---
+<section id="hero" class="hero" data-rec="U-R001,U-R017,U-R018,P-R002,G-R001,MA-R003">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1 class="hero__title" data-rec="SEO-R003">{H1}</h1>
+      <p class="hero__lead lead">Клініку заснували люди, які у третьому поколінні займаються стоматологією, а лікаря тут обираєш ти.</p>
+    </div>
+    <div class="hero__action">
+      <CallButton class="hero__btn" />
+      <a class="hero__phone tnum" href={`tel:${mainPhone.tel}`}>{mainPhone.label}</a>
+      <ul class="hero__hours small" aria-label="Графік роботи">
+        {clinic.hours.map((h) => <li><span>{h.days}</span><span class="tnum">{h.time}</span></li>)}
+      </ul>
+      <a class="text-link small hero__addr" href={clinic.mapUrl} target="_blank" rel="noopener">{clinic.address}, {clinic.city}<span class="visually-hidden"> (карта, нове вікно)</span></a>
+      <a class="text-link hero__doctors" href="#doctors">Обрати лікаря</a>
+    </div>
+  </div>
+
+  <nav class="container lifeline-wrap" aria-label="З чим звертаються">
+    <ol class="lifeline" data-lifeline>
+      {groups.map((g, i) => (
+        <li class="lifeline__stop" style={`--i:${i}`}>
+          <a href={`#s-${g.id}`} data-stop={g.id}>
+            <span class="lifeline__dot" aria-hidden="true"></span>
+            <span class="lifeline__label">{g.title}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+
+</section>
+
+<!-- Team photo band right under the first screen: real photo, no veil, no text on faces -->
+  <div class="container hero__photo" data-rec="P-R001,P-R002">
+    <Picture
+      base="/images/team"
+      widths={[800, 1280, 1920]}
+      ratio={0.4}
+      sizes="(min-width: 1440px) 1280px, calc(100vw - 40px)"
+      alt="Команда клініки «Стоматологія Династія»"
+      eager
+      class="hero__picture"
+    />
+  </div>
+
+<style>
+  .hero { padding-top: clamp(32px, 4vw, 72px); }
+  .hero__grid { display: grid; gap: var(--s4); }
+  .hero__title { font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.015em; word-spacing: 0.12em; max-width: 19ch; }
+  .hero__lead { margin-top: var(--s3); color: var(--color-muted); max-width: 40ch; }
+  .hero__action { display: grid; gap: 12px; align-content: start; justify-items: start; }
+  :global(.hero__btn) { width: 100%; }
+  .hero__phone { font: 600 1.25rem/1.2 var(--font-body); text-decoration: none; color: var(--color-text); min-height: 44px; display: none; align-items: center; }
+  .hero__phone:hover { color: var(--color-accent); }
+  .hero__hours { display: grid; gap: 2px; }
+  .hero__hours li { display: flex; gap: 12px; }
+  .hero__hours li span:first-child { min-width: 4.5em; color: var(--color-muted); }
+  .hero__addr { min-height: 44px; display: inline-flex; align-items: center; }
+  .hero__doctors { font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+
+  /* Lifeline: a crimson line with five stops, anchors into #services */
+  .lifeline-wrap { margin-top: var(--s5); }
+  .lifeline {
+    position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(132px, 1fr);
+    overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    padding-bottom: 4px;
+    scroll-snap-type: x proximity;
+  }
+  .lifeline::-webkit-scrollbar { display: none; }
+  .lifeline::before {
+    content: ""; position: absolute; left: 0; top: 11px; height: 3px; background: var(--color-accent);
+    width: max(100%, calc(5 * 132px)); transform-origin: left center; border-radius: 2px;
+  }
+  .lifeline__stop { position: relative; scroll-snap-align: start; }
+  .lifeline__stop a {
+    display: grid; gap: 12px; justify-items: start; padding: 0 var(--s2) var(--s1) 0;
+    text-decoration: none; color: var(--color-text); min-height: 44px; border-radius: 4px;
+  }
+  .lifeline__dot {
+    width: 25px; height: 25px; border-radius: 50%; background: var(--color-bg);
+    border: 3px solid var(--color-accent); position: relative; z-index: 1;
+    transition: transform var(--dur-mid) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  }
+  .lifeline__label { font: 500 1.0625rem/1.25 var(--font-display); font-size: 1.125rem; }
+  .lifeline__stop a:hover .lifeline__dot { background: var(--color-accent); transform: scale(1.12); }
+  .lifeline__stop a:hover .lifeline__label { color: var(--color-accent); }
+
+  /* Effect 1: the line draws itself (scaleX), stops fade in 60 ms apart. Only with JS on; text is never delayed. */
+  :global(.js) .lifeline::before { animation: line-draw 500ms var(--ease-out) 150ms both; }
+  :global(.js) .lifeline__stop { animation: stop-in 300ms var(--ease-out) both; animation-delay: calc(350ms + var(--i) * 60ms); }
+  @keyframes line-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes line-draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes stop-in { from { opacity: 0; } to { opacity: 1; } }
+
+  .hero__photo { margin-top: var(--s5); }
+  .hero { padding-bottom: 0; }
+  .hero__photo :global(img) { width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; border-radius: var(--radius); background: var(--color-surface); }
+
+  @media (max-width: 767px) {
+    .hero__title { max-width: none; }
+    .hero__lead { margin-top: var(--s2); }
+    .hero__grid { gap: var(--s3); }
+    .hero__action { gap: 8px; }
+    .hero__hours { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+    .hero__hours li span:first-child { min-width: 0; }
+    /* phone: the line runs down, all five stops visible, no sideways scroll */
+    .lifeline-wrap { margin-top: var(--s4); }
+    .lifeline { grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; padding-bottom: 0; }
+    .lifeline::before { width: 3px; height: auto; top: 12px; bottom: 12px; left: 11px; transform-origin: center top; }
+    .lifeline__stop a { grid-auto-flow: column; justify-content: start; align-items: center; gap: var(--s2); padding: 4px 0; min-height: 44px; }
+    .lifeline__label { font-size: 1.125rem; }
+    :global(.js) .lifeline::before { animation-name: line-draw-y; }
+    .hero__photo :global(img) { aspect-ratio: 2 / 1; }
+  }
+  @media (min-width: 768px) {
+    .hero__phone { display: inline-flex; }
+    :global(.hero__btn) { width: auto; }
+  }
+  @media (min-width: 1024px) {
+    .hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+    .hero__text { grid-column: 1 / span 8; }
+    .hero__action { grid-column: 9 / span 4; padding-bottom: 8px; }
+    .lifeline { overflow: visible; }
+    :global(.js) .lifeline::before { animation-duration: 700ms; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .lifeline::before, :global(.js) .lifeline__stop { animation: none; }
+  }
+</style>

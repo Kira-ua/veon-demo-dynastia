@@ -1,0 +1,83 @@
+---
+// End of the page = the call: main number large, every number dials itself, e-mail, hours by day, address → map (U-R008, U-R002, P-R005).
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+import { clinic, mainPhone, FUTURE } from "../data/clinic";
+const others = clinic.phones.slice(1);
+---
+<section id="contacts" class="contacts section" data-rec="U-R008,U-R002,P-R005">
+  <div class="container contacts__grid">
+    <div class="contacts__main">
+      <h2 class="h2">Запис і контакти</h2>
+      <a class="contacts__number tnum" href={`tel:${mainPhone.tel}`}>{mainPhone.label}</a>
+      <p class="lead">Адміністратор Зоряна узгодить з тобою час візиту і лікаря.</p>
+      <div class="contacts__cta">
+        <CallButton />
+        <FutureLink note={FUTURE} class="contacts__future">Онлайн-запис</FutureLink>
+      </div>
+    </div>
+
+    <div class="contacts__info">
+      <div class="block">
+        <h3 class="block__title">Інші телефони</h3>
+        <ul class="block__list">
+          {others.map((p) => <li><a class="text-link tnum" href={`tel:${p.tel}`}>{p.label}</a></li>)}
+        </ul>
+      </div>
+      <div class="block">
+        <h3 class="block__title">Пошта</h3>
+        <a class="text-link" href={`mailto:${clinic.email}`}>{clinic.email}</a>
+      </div>
+      <div class="block">
+        <h3 class="block__title">Графік роботи</h3>
+        <table class="hours-table">
+          <caption class="visually-hidden">Графік роботи клініки</caption>
+          <tbody>
+            {clinic.hours.map((h) => <tr><th scope="row">{h.full}</th><td class="tnum">{h.time}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <div class="block">
+        <h3 class="block__title">Адреса</h3>
+        <p>{clinic.address}, {clinic.city}</p>
+        <a class="text-link" href={clinic.mapUrl} target="_blank" rel="noopener">Відкрити на карті<span class="visually-hidden"> (нове вікно)</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacts__grid { display: grid; gap: var(--s8); }
+  .contacts__main { display: grid; gap: var(--s3); align-content: start; justify-items: start; }
+  .contacts__number {
+    font: 600 var(--text-number)/1.05 var(--font-display); letter-spacing: -0.02em; color: var(--color-text);
+    text-decoration: none; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center;
+    background-image: linear-gradient(var(--color-accent), var(--color-accent)); background-size: 100% 3px; background-repeat: no-repeat; background-position: 0 100%;
+    padding-bottom: 8px; transition: color var(--dur-fast) var(--ease-out);
+  }
+  .contacts__number:hover { color: var(--color-accent); }
+  .contacts__main .lead { max-width: 34ch; }
+  .contacts__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
+  :global(.contacts__future) { min-height: 44px; font-weight: 500; }
+
+  .contacts__info { display: grid; gap: var(--s5); align-content: start; }
+  .block { display: grid; gap: var(--s1); justify-items: start; align-content: start; }
+  .block__title { font: 600 var(--text-small)/1.4 var(--font-body); color: var(--color-muted); }
+  .block__list { display: grid; gap: 4px; }
+  .block a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 500; }
+  .hours-table { border-collapse: collapse; }
+  .hours-table th, .hours-table td { text-align: left; padding: 4px 0; font-weight: 400; white-space: nowrap; }
+  .hours-table th { padding-right: var(--s4); color: var(--color-muted); font-weight: 500; }
+
+  @media (min-width: 768px) {
+    .contacts__info { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  }
+  @media (min-width: 1024px) {
+    .contacts__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .contacts__main { grid-column: 1 / span 5; }
+    .contacts__info { grid-column: 7 / span 6; }
+  }
+  @media (max-width: 359px) {
+    .contacts__number { font-size: 1.75rem; }
+  }
+</style>

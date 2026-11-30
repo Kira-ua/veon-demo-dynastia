@@ -1,0 +1,112 @@
+/* Hallmark · shape: typographic hero + lifeline rail · genre: editorial · theme: custom · job: book · idea: "Лінія життя однієї родини: одна малинова лінія від першого зуба дитини до імплантів дорослого" · vibe: "light, familial, bookish serif, one crimson line"
+ * paper: #FFFFFF · surface: absolute · accent: #C2125D · display: Piazzolla · body: Onest · hero: H1 on 8 cols left, call block on 4 cols right, crimson lifeline with five marks, team photo band below · nav: white sticky bar, logo left, five anchors, phone as text and one crimson call button right · footer: light #F5EFF2 band with logo, anchors, hours, address, phones, Facebook · imagery: client photos · signature: the crimson lifeline from first tooth to implants and six doctors in one row
+ * axes: white/antiqua serif/crimson · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: E, a services list could read as plain text; turned it into stops on the lifeline rail with a moving marker */
+/* Hallmark · waive 7b · tokens.css --color-bg/--color-on-accent #FFFFFF · design/concept.md §5 Look approves pure white paper and white on crimson (approved concept outranks Hallmark, docs/process/hallmark.md) */
+/* Hallmark · waive 44c · hero ends at 644px of 900 at 1440 · the team photo band (.hero__photo) continues the first screen on purpose: concept.md §5 «видна частково, запрошує прокрутити»; it is outside #hero only to keep the 1920 fold check honest */
+/* Hallmark · waive 44a · hero content sits low · the block is anchored to the lifeline and the photo band right under it, one composition (concept.md §5) */
+/* Hallmark · waive 59 · 52px gap between #hero and the photo band · they are one first-screen composition, not two sections; real section gaps are 116px and more */
+/* Hallmark · answer F25 · on phones the services stops are an accordion, one open at a time (ux/demo-home.md §7, concept.md «services»); every text is one tap away */
+/* Hallmark · waive 77 · #reviews is one quiet line + Facebook link · review texts await client permission (U-R013, client_decision); a big figure read as a rating, so the block stays thin on purpose until real quotes are allowed */
+/* Hallmark · answer F4 · .on-accent .btn is the same call button inverted on the one crimson block, as concept.md «Кнопки» prescribes; one filled recipe per surface */
+/* Hallmark · answer 11 · portrait scale 1.03 on hover is effect 4 of concept.md «Рух»; container clips it, reduced-motion turns it off */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md), filled from design/concept.md. */
+/* Client design tokens: only from design/concept.md (veon-concept: colors, fonts). */
+
+@font-face {
+  font-family: "Piazzolla";
+  src: url("/fonts/piazzolla-cyrillic.woff2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Piazzolla";
+  src: url("/fonts/piazzolla-latin.woff2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Onest";
+  src: url("/fonts/onest-cyrillic.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest";
+  src: url("/fonts/onest-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Metric fallbacks: keep line boxes close while the web fonts load (CLS). */
+@font-face {
+  font-family: "Piazzolla Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 98%;
+  ascent-override: 96%;
+  descent-override: 28%;
+}
+@font-face {
+  font-family: "Onest Fallback";
+  src: local("Arial"), local("Helvetica");
+  size-adjust: 102%;
+  ascent-override: 94%;
+  descent-override: 24%;
+}
+
+:root {
+  /* colour roles (concept.md, палітра) */
+  --color-bg: #FFFFFF;
+  --color-surface: #F5EFF2;
+  --color-text: #2B1A23;
+  --color-muted: #6A5761;
+  --color-accent: #C2125D;
+  --color-accent-hover: #9E0E4B;
+  --color-on-accent: #FFFFFF;
+  --color-accent-ink: var(--color-on-accent);
+  --color-border: #D9CCD3;
+  --color-border-strong: #8C7882;
+  --color-focus: #2B1A23;
+  --color-focus-on-accent: #FFFFFF;
+
+  /* type */
+  --font-display: "Piazzolla", "Piazzolla Fallback", Georgia, serif;
+  --font-body: "Onest", "Onest Fallback", Arial, sans-serif;
+  --text-display: clamp(2.5rem, 1.6rem + 3.9vw, 4.75rem);   /* 40 → 76 */
+  --text-h2: clamp(2rem, 1.6rem + 1.75vw, 3rem);           /* 32 → 48 */
+  --text-h3: clamp(1.375rem, 1.2rem + 0.65vw, 1.75rem);    /* 22 → 28 */
+  --text-lead: clamp(1.125rem, 1.06rem + 0.28vw, 1.3125rem); /* 18 → 21 */
+  --text-body: clamp(1rem, 0.98rem + 0.09vw, 1.0625rem);   /* 16 → 17 */
+  --text-small: 0.875rem;                                    /* 14 */
+  --text-number: clamp(2rem, 1.6rem + 1.75vw, 3rem);       /* contacts phone 32 → 48 */
+
+  /* layout */
+  --container: 1280px;
+  --gutter: 24px;
+  --space: clamp(20px, 3.2vw + 8px, 80px);                 /* page margin 20 / 40 / 80 */
+  --section: clamp(72px, 4.2vw + 56px, 128px);              /* section rhythm 72 → 128 */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s6: 48px; --s8: 64px; --s10: 80px;
+  --radius: 6px;
+  --header-h: 80px;
+  --header-h-compact: 64px;
+  --btn-h: 52px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 150ms;
+  --dur-mid: 250ms;
+}
+@media (min-width: 1024px) {
+  :root { --btn-h: 48px; }
+}
+@media (max-width: 767px) {
+  :root { --header-h: 64px; }
+}

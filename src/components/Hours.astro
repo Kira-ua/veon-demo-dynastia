@@ -1,0 +1,15 @@
+---
+// Short opening hours next to every call button (B-F007): the visitor sees whether the clinic is open.
+import { clinic } from "../data/clinic";
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+---
+<ul class:list={["hours", cls]} aria-label="Графік роботи">
+  {clinic.hours.slice(0, 2).map((h) => (
+    <li><span class="hours__d">{h.days}</span> <span class="tnum">{h.time}</span></li>
+  ))}
+</ul>
+<style>
+  .hours { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: var(--text-small); font-weight: 500; line-height: 1.45; }
+  .hours__d { color: inherit; opacity: 1; }
+</style>

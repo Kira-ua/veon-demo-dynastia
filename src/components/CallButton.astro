@@ -1,0 +1,11 @@
+---
+// The one filled action on the page: a real call to the main number (U-R001, U-R017).
+import PhoneIcon from "./PhoneIcon.astro";
+import { mainPhone } from "../data/clinic";
+interface Props { label?: string; class?: string; rec?: string; }
+const { label = "Зателефонувати", class: cls, rec } = Astro.props;
+---
+<a class:list={["btn", cls]} href={`tel:${mainPhone.tel}`} data-rec={rec}>
+  <PhoneIcon />
+  <span>{label}</span>
+</a>

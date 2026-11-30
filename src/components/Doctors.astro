@@ -1,0 +1,73 @@
+---
+// Six portraits in one row (2×3 on phones); specialisation before regalia; names are future doctor pages (U-R006).
+import CallButton from "./CallButton.astro";
+import Hours from "./Hours.astro";
+import Picture from "./Picture.astro";
+import FutureLink from "./FutureLink.astro";
+import { doctors, FUTURE } from "../data/clinic";
+---
+<section id="doctors" class="doctors section" data-rec="U-R006">
+  <div class="container">
+    <div class="doctors__head">
+      <h2 class="h2" data-reveal="head">Саме Ти обираєш лікаря</h2>
+      <p class="lead muted">Ми лише рекомендуємо. Подивися, хто що лікує, і скажи адміністратору, до кого записатися.</p>
+    </div>
+    <ul class="doctors__row">
+      {doctors.map((d) => (
+        <li class="doc">
+          <div class="doc__photo">
+            <Picture
+              base={`/images/doc-${d.slug}`}
+              widths={[360, 720]}
+              ratio={4 / 3}
+              sizes="(min-width: 1024px) 200px, (min-width: 768px) 30vw, 45vw"
+              alt={d.alt}
+            />
+          </div>
+          <h3 class="doc__name"><FutureLink note={FUTURE} class="doc__link">{d.name}</FutureLink></h3>
+          <p class="doc__treats">Лікує: {d.treats}</p>
+          <p class="doc__role small muted">{d.role}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="doctors__cta">
+      <CallButton label="Записатися до лікаря" />
+      <Hours />
+    </div>
+  </div>
+</section>
+
+<style>
+  .doctors__head { display: grid; gap: var(--s2); max-width: 40rem; margin-bottom: var(--s6); }
+  .doctors__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s2); }
+  .doc { display: grid; gap: 8px; align-content: start; }
+  .doc__photo { overflow: hidden; border-radius: var(--radius); background: var(--color-surface); margin-bottom: 8px; }
+  .doc__photo :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform var(--dur-mid) var(--ease-out); }
+  .doc__name { font-size: 1.25rem; line-height: 1.2; font-weight: 600; }
+  /* names: future doctor pages; the underline draws in (clip-path) on hover/focus — effect 4 */
+  .doc__name :global(.doc__link) { color: var(--color-text); text-decoration: none; position: relative; padding-bottom: 2px; }
+  .doc__name :global(.doc__link)::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--color-accent);
+    clip-path: inset(0 100% 0 0); transition: clip-path var(--dur-mid) var(--ease-out);
+  }
+  .doc:hover :global(.doc__link)::after, .doc :global(.doc__link:focus-visible)::after { clip-path: inset(0 0 0 0); }
+  .doc__treats { font-size: var(--text-small); line-height: 1.45; }
+  .doctors__cta { margin-top: var(--s6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
+
+  @media (hover: hover) and (min-width: 768px) {
+    .doc:hover .doc__photo :global(img) { transform: scale(1.03); }
+  }
+  .doc:focus-within .doc__photo :global(img) { transform: scale(1.03); }
+  @media (min-width: 768px) {
+    .doctors__row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5) var(--gutter); }
+  }
+  @media (min-width: 1180px) {
+    .doctors__row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .doc__name { font-size: 1.0625rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .doc:hover .doc__photo :global(img), .doc:focus-within .doc__photo :global(img) { transform: none; }
+  }
+</style>

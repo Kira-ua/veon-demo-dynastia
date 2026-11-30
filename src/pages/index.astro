@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import Children from "../components/Children.astro";
+import Doctors from "../components/Doctors.astro";
+import About from "../components/About.astro";
+import Reviews from "../components/Reviews.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import { clinic } from "../data/clinic";
+
+const title = "Сімейна стоматологія у Львові — Династія, вул. Плугова, 2";
+const description = "Стоматологія «Династія» у Львові: діти з першого зуба, ортодонтія та Invisalign, лікування каналів під мікроскопом, імпланти. 6 лікарів. Запис за телефоном.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  name: clinic.name,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: clinic.address,
+    addressLocality: clinic.city,
+    addressCountry: "UA",
+  },
+  telephone: clinic.phones.map((p) => p.tel),
+  email: clinic.email,
+  openingHoursSpecification: clinic.hours
+    .filter((h) => "opens" in h)
+    .map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: (h as { schema: readonly string[] }).schema, opens: (h as { opens: string }).opens, closes: (h as { closes: string }).closes })),
+  sameAs: [clinic.facebook],
+};
+---
+<Base lang="uk" title={title} description={description} rec="P-R001,P-R004,P-R007,P-R008,U-R015,U-R016,SEO-R002,SEO-R004,SEO-R005">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <Header slot="header" />
+  <Hero />
+  <Services />
+  <Children />
+  <Doctors />
+  <About />
+  <Reviews />
+  <Contacts />
+  <Footer slot="footer" />
+</Base>

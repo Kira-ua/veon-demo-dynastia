@@ -1,0 +1,30 @@
+---
+// Client photo: AVIF + WebP with srcset, explicit size, lazy below the fold.
+interface Props {
+  base: string;            // e.g. "/images/doc-zavoiko"
+  widths: number[];        // available widths, e.g. [360, 720]
+  ratio: number;           // height / width
+  sizes: string;
+  alt: string;
+  eager?: boolean;
+  class?: string;
+}
+const { base, widths, ratio, sizes, alt, eager = false, class: cls } = Astro.props;
+const set = (ext: string) => widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(", ");
+const w = widths[widths.length - 1];
+const h = Math.round(w * ratio);
+---
+<picture class={cls}>
+  <source type="image/avif" srcset={set("avif")} sizes={sizes} />
+  <source type="image/webp" srcset={set("webp")} sizes={sizes} />
+  <img
+    src={`${base}-${widths[0]}.webp`}
+    width={w}
+    height={h}
+    alt={alt}
+    sizes={sizes}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    fetchpriority={eager ? "high" : undefined}
+  />
+</picture>
